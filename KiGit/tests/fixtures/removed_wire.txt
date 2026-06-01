@@ -1,0 +1,21 @@
+﻿diff --git a/Testing.kicad_sch b/Testing.kicad_sch
+index 4b1908a..2c4011b 100644
+--- a/Testing.kicad_sch
++++ b/Testing.kicad_sch
+@@ -146,16 +146,6 @@
+ 			(embedded_fonts no)
+ 		)
+ 	)
+-	(wire
+-		(pts
+-			(xy 166.37 115.57) (xy 166.37 120.65)
+-		)
+-		(stroke
+-			(width 0)
+-			(type default)
+-		)
+-		(uuid "d040b654-ed4d-4b4a-9de6-661d8d6f4f0e")
+-	)
+ 	(symbol
+ 		(lib_id "Device:R")
+ 		(at 166.37 124.46 0)

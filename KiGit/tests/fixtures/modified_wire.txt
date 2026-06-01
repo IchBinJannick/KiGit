@@ -1,0 +1,13 @@
+﻿diff --git a/Testing.kicad_sch b/Testing.kicad_sch
+index 4b1908a..d84dc06 100644
+--- a/Testing.kicad_sch
++++ b/Testing.kicad_sch
+@@ -148,7 +148,7 @@
+ 	)
+ 	(wire
+ 		(pts
+-			(xy 166.37 115.57) (xy 166.37 120.65)
++			(xy 166.37 115.57) (xy 166.37 123.19)
+ 		)
+ 		(stroke
+ 			(width 0)
