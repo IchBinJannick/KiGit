@@ -11,8 +11,8 @@ This is a overview of the current state of our project.
 ## Team Meetings
 (since Sprint 2)
 Team Meetings are held every Tuesday and Saturday at 10:00. on discord.
-- [[Sat. 23.05.2026]]
-- [[Sat. 29.05.2026]]
+- [[Sat. 2026.05.23]]
+- [[Sat. 2026.05.29]]
 
 ## Sprint Meetings
 (since End Sprint 1)
