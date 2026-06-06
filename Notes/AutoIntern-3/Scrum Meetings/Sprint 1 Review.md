@@ -1,4 +1,4 @@
-Sprint Review
+## Sprint Review
 
 We managed to create our MVP 30 minutes before our review meeting as well as finishing our team contract.
 This was a big accomplishment because the code randomly started work or stopped working seemingly without a pattern.
@@ -14,7 +14,7 @@ it could have been better and was criticized by Tabea, just like all the other t
 
 
 
-Sprint Retrospective
+## Sprint Retrospective
 
 The group work was good and only had a few hurdles, such as finding a way for everyone to code,Dividing the backlog into bigger categories,
 annotations/notes and solo work. These issues have all been addressed within the next team meeting and have been worked around. 
