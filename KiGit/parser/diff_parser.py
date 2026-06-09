@@ -25,9 +25,9 @@ class KiCadDiffParser:
 
 	#Registry for what file the parser is used
 	#easily add new filetypes if necessary later
-	FILE_PARSERS: dict[str, str] = {
-		".kicad_sch": "wire",
-		".kicad_pcb": "segment",
+	FILE_PARSERS: dict[str, list[str]] = {
+		".kicad_sch": ["wire", "symbol"],
+		".kicad_pcb": ["segment"],
 		#later e.g.:
 		#".kicad_pcb": "via"
 	}
@@ -42,25 +42,24 @@ class KiCadDiffParser:
 		patch = unidiff.PatchSet(diff_stream)
 
 		for patched_file in patch:
-			keyword = self._get_parser(patched_file.path)
-			if keyword is None:
+			keywords = self._get_parser(patched_file.path)
+			if keywords is None:
 				continue #unknown file -> ignore
-
-			result = self._count_elements(patched_file, keyword)
-
-			self.parse_results.append(ParseRes(
-				filename=patched_file.path,
-				filetype=keyword,
-				result=result
-			))
+			for keyword in keywords:
+				result = self._count_elements(patched_file, keyword)
+				self.parse_results.append(ParseRes(
+					filename=patched_file.path,
+					filetype=keyword,
+					result=result
+				))
 
 		return self.parse_results
 
-	def _get_parser(self, path: str) -> str | None:
+	def _get_parser(self, path: str) -> list[str] | None:
 		"""return the S-Expression keyword for filepath"""
-		for extension, keyword in self.FILE_PARSERS.items():
+		for extension, keywords in self.FILE_PARSERS.items():
 			if path.endswith(extension):
-				return keyword
+				return keywords
 		return None
 
 	#counting logic
