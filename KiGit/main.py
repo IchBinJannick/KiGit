@@ -52,6 +52,7 @@ def diff(
     if debug:
         print(f"[DEBUG] {stats}")
 
+    ##table can fit 25 elements without issue
     table = Table(title="kigit diff")
     table.add_column("Part", justify="center", style="white")
     table.add_column("Added", justify="center", style="green")
@@ -75,15 +76,14 @@ def diff(
                               str(len(entry.getModified())),
                               str(entry.changes[0].origin))
 
-
-    console.print(table)
+    with console.pager():
+        console.print(table)
 
 @app.command()
 def status():
     """Shows the KiGit status"""
 
     gitmanager = GitManager(cwd)
-
     gitstatus = gitmanager.status()
 
     if gitstatus:
