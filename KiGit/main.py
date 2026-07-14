@@ -9,7 +9,7 @@ from parser.diff_parser import KiCadDiffParser
 from scripts.commands import GitManager
 from typing import Annotated
 
-Valid_details = {"all","start","end","width","layer","net","pts","stroke"}
+Valid_details = {"all","start","end","width","layer","net","pts","stroke","modified"}
 
 app = typer.Typer(
     name="KiGit",

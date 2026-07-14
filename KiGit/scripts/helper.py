@@ -41,6 +41,20 @@ def format_parameters(changes, detail):
     all_params = []
     #we go thorugh components
     for change in changes:
+        # --detail modified
+        if "modified" in detail and isinstance(change, bc.ComponentModified):
+            before = extract_parameters(change.before)
+            after = extract_parameters(change.after)
+            changed = []
+            for key in sorted(set(before) | set(after)):
+                if before.get(key) != after.get(key):
+                    changed.append(f"{key}: {before.get(key)} -> {after.get(key)}")
+            if not changed:
+                continue
+            all_params.append("[Modified]")
+            all_params.extend(changed)
+            all_params.append("")
+            continue
         params = extract_parameters(change.component)
         match_params = []
         #we keep the requested detail parameters
@@ -51,9 +65,7 @@ def format_parameters(changes, detail):
                 match_params.append(f"{key}={value}")
         if not match_params:
             continue
-        # separate wires/segments
-       # if all_params:
-        #    all_params.append("")
+
         #add type 
         if isinstance(change, bc.ComponentAdded):
             all_params.append("[Added]")
@@ -62,7 +74,8 @@ def format_parameters(changes, detail):
         else:
             all_params.append("[Modified]")  
         all_params.extend(match_params)
-
+        
+        # separate wires/segments
         if all_params:
             all_params.append("")
     #formatted output getting returned 

@@ -17,7 +17,8 @@ class ComponentRemoved(BasicChange):
 
 @dataclass
 class ComponentModified(BasicChange):
-    pass
+    before: str
+    after: str
 
 @dataclass
 class ComponentMoved(ComponentModified):

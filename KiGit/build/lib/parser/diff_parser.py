@@ -106,12 +106,15 @@ class KiCadDiffParser:
 				
 				#if starting point equal but not end -> moidified
 				if old_pts[0] != new_pts[0] or old_pts[1] != new_pts[1]:
-					ref_string = sexpdata.dumps(new_el)
+					before_string = sexpdata.dumps(old_el)
+					after_string = sexpdata.dumps(new_el)
 
 					self.diffres.addChange(BasicChange.ComponentMoved(
 						reference=keyword,
 						origin=path,
-						component=ref_string,
+						component=after_string,
+						before=before_string,
+						after=after_string,
 						coordinates=(old_pts, new_pts)
 					))
 					matched_old.append(old_el)
