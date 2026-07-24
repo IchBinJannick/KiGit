@@ -60,6 +60,16 @@ class JsonDiffRenderer(DiffResRenderer):
             "type": type,
             "element": change.reference
         }
+        if "modified" in self.detail and isinstance(change,bc.ComponentModified):
+            before = extract_parameters(change.before)
+            after = extract_parameters(change.after)
+            changed = {}
+            for key in sorted(set(before) | set(after)):
+                if before.get(key) != after.get(key):
+                    changed[key]= {"before":before.get(key),"after":after.get(key)}
+            if changed:
+                change_json["parameters"] = changed
+            return change_json
         params = filter_parameters(extract_parameters(change.component),self.detail)
         if params:
             change_json["parameters"] = params
