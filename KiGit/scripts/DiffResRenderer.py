@@ -1,4 +1,4 @@
-from scripts.helper import extract_parameters, format_parameters, filter_parameters
+from scripts.helper import extract_parameters, format_parameters, filter_parameters, get_modified_parameters
 import os
 import json
 import scripts.DiffRes as d
@@ -61,19 +61,9 @@ class JsonDiffRenderer(DiffResRenderer):
             "element": change.reference
         }
         if "modified" in self.detail and isinstance(change,bc.ComponentModified):
-            before = extract_parameters(change.before)
-            after = extract_parameters(change.after)
-            changed = {}
-            for key in sorted(set(before) | set(after)):
-                if before.get(key) != after.get(key):
-                    changed[key]= {"before":before.get(key),"after":after.get(key)}
+            changed = get_modified_parameters(change.before, change.after)
             if changed:
                 change_json["parameters"] = changed
-            return change_json
-        params = filter_parameters(extract_parameters(change.component),self.detail)
-        if params:
-            change_json["parameters"] = params
-        
         return change_json
     
     def detailed_render(self, dr: d.DiffRes) -> str:

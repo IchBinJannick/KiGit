@@ -41,43 +41,38 @@ def format_parameters(changes, detail):
     all_params = []
     #we go thorugh components
     for change in changes:
-        # --detail modified
-        if "modified" in detail and isinstance(change, bc.ComponentModified):
-            before = extract_parameters(change.before)
-            after = extract_parameters(change.after)
-            changed = []
-            for key in sorted(set(before) | set(after)):
-                if before.get(key) != after.get(key):
-                    changed.append(f"{key}: {before.get(key)} -> {after.get(key)}")
+        # Modified components
+        if isinstance(change, bc.ComponentModified):
+            # only show modified values if requested
+            if "modified" not in detail:
+                continue
+            changed = get_modified_parameters(change.before, change.after)
             if not changed:
                 continue
+            if all_params:
+                all_params.append("")
             all_params.append("[Modified]")
-            all_params.extend(changed)
-            all_params.append("")
+            for key, values in changed.items():
+                all_params.append(f"{key}: {values['before']} -> {values['after']}")
             continue
+        # Added / Removed components
         params = extract_parameters(change.component)
         match_params = []
-        #we keep the requested detail parameters
         for key, value in params.items():
             if "all" in detail:
                 match_params.append(f"{key}={value}")
             elif key in detail:
                 match_params.append(f"{key}={value}")
+    # nothing requested for this component
         if not match_params:
             continue
-
-        #add type 
+        if all_params:
+            all_params.append("")
         if isinstance(change, bc.ComponentAdded):
             all_params.append("[Added]")
         elif isinstance(change, bc.ComponentRemoved):
             all_params.append("[Removed]")
-        else:
-            all_params.append("[Modified]")  
-        all_params.extend(match_params)
-        
-        # separate wires/segments
-        if all_params:
-            all_params.append("")
+        all_params.extend(match_params)      
     #formatted output getting returned 
     return "\n".join(all_params) if all_params else "-"
 
@@ -103,3 +98,20 @@ def filter_parameters(params, detail):
             filtered_params[key] = value
 
     return filtered_params
+def get_modified_parameters(before, after):
+    """
+    Returns only the parameters that actually changed.
+    Output format:
+    {
+        "width": {"before": "0.25", "after": "0.5"},
+        "layer": {"before": "F.Cu", "after": "B.Cu"}
+    }
+    """
+    before_params = extract_parameters(before)
+    after_params = extract_parameters(after)
+    changed = {}
+    tracked  = {"width", "layer", "net", "pts","start","end","stroke"}
+    for key in tracked:
+        if before_params.get(key) != after_params.get(key):
+            changed[key] = {"before": before_params.get(key),"after":after_params.get(key)}
+    return changed
