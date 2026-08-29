@@ -21,6 +21,9 @@ py-modules = ["main", "kigit_globals"]
 [tool.setuptools.packages.find]
 include = ["parser*", "scripts*"]
 
+[tool.setuptools.package-data]
+"*" = ["site/**/*", "docs/**/*"]
+
 [dependency-groups]
 dev = [
     "pytest>=9.0.3",
